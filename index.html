@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Henfruit: proof in one tap (concept)</title>
+<meta property="og:title" content="Henfruit: proof in one tap, eggs in ten minutes">
+<meta property="og:description" content="A concept mobile homepage for henfruit.in.">
+<meta property="og:image" content="https://dhruvpaleja.github.io/henfruit-by-dhruv/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800;900&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2b2b;--org:#f07c1e;--yel:#ffd84a;--paper:#fffaf0;--line:#e9e2d3;--ok:#1d9a5b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;border-bottom:1px solid #eee}
+.top img{height:44px}
+.chip{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--yel);padding:6px 12px;border-radius:99px}
+.hero{background:var(--paper);padding:40px 5vw 54px;border-bottom:3px solid var(--ink)}
+.hero h1{font-weight:900;font-size:clamp(32px,4.4vw,58px);line-height:1.02;text-align:center;text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 .s{font-family:'Caveat Brush',cursive;color:var(--org);text-transform:none;font-weight:400;font-size:1.15em}
+.hero p.sub{text-align:center;max-width:700px;margin:14px auto 0;font-size:17px;color:#555}
+.ba{display:flex;justify-content:center;align-items:flex-start;gap:5vw;margin-top:32px;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.lbl{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.lbl.a{background:var(--ink);color:var(--yel);padding:5px 12px;border-radius:99px}
+.phone{width:330px;height:680px;border-radius:44px;background:#111;padding:11px;box-shadow:0 26px 50px rgba(0,0,0,.25)}
+.screen{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff;position:relative}
+.screen.before img{width:100%;display:block}
+.note{font-size:14.5px;max-width:300px;text-align:center;color:#555}
+.note b{color:var(--ink)}
+.arrow{align-self:center;font-family:'Caveat Brush',cursive;font-size:60px;color:var(--org);margin-top:-40px}
+/* app */
+.app{height:100%;overflow-y:auto;scrollbar-width:none;background:#fff}
+.app::-webkit-scrollbar{display:none}
+.abar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px}
+.abar img{height:32px}
+.abar .buy{font-size:12px;font-weight:700;background:var(--org);color:#fff;border-radius:99px;padding:6px 12px;text-decoration:none}
+.ah{padding:6px 16px 0}
+.ah h2{font-weight:900;font-size:24px;line-height:1.05;text-transform:uppercase}
+.ah h2 .s{font-family:'Caveat Brush',cursive;color:var(--org);text-transform:none;font-weight:400;font-size:1.2em}
+.check{margin:12px 16px 0;background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:14px}
+.check .q{font-weight:700;font-size:14px}
+.check .h{font-size:11.5px;color:#777;margin-top:2px}
+.row{display:flex;gap:6px;margin-top:10px}
+.row input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;font:500 14px Poppins,sans-serif;text-transform:uppercase}
+.row button{border:0;background:var(--ink);color:var(--yel);font:700 13px Poppins,sans-serif;border-radius:10px;padding:0 12px;cursor:pointer}
+.card{margin-top:12px;display:none;animation:pop .35s ease both}
+.card.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stamp{display:flex;align-items:center;gap:8px}
+.stamp b{font-family:'Caveat Brush',cursive;font-size:30px;color:var(--org);transform:rotate(-4deg)}
+.stamp small{font-size:11px;color:#666;line-height:1.25}
+.tests{list-style:none;margin-top:6px}
+.tests li{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.tests li span:last-child{color:var(--ok);font-weight:600}
+.card a.rep{display:block;margin-top:9px;font-size:12px;font-weight:600;text-align:center}
+.get{padding:14px 16px 4px}
+.get .t{font-weight:800;font-size:15px}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.stores a{display:block;text-decoration:none;border-radius:12px;padding:10px;font-weight:700;font-size:13px;text-align:center}
+.st1{background:#84c225;color:#fff}.st2{background:#fc8019;color:#fff}
+.prods{display:flex;gap:10px;overflow-x:auto;padding:12px 16px 18px;scrollbar-width:none}
+.prods::-webkit-scrollbar{display:none}
+.p{flex:0 0 120px;background:var(--paper);border-radius:14px;padding:8px;text-align:center}
+.p img{width:100%;height:90px;object-fit:contain}
+.p b{display:block;font-size:12.5px;margin-top:4px}
+.p small{font-size:10.5px;color:#777}
+/* sections */
+section.s{padding:54px 5vw;max-width:1120px;margin:0 auto}
+.s h3{font-weight:900;font-size:clamp(24px,2.8vw,36px);text-transform:uppercase;text-align:center}
+.s h3 .s2{font-family:'Caveat Brush',cursive;color:var(--org);text-transform:none;font-weight:400}
+.s p.lead{text-align:center;max-width:680px;margin:10px auto 0;color:#555}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.box{border:2px solid var(--ink);border-radius:18px;padding:22px;background:#fff;box-shadow:5px 5px 0 var(--yel)}
+.box b{display:block;font-size:17px;margin-bottom:6px}
+.box p{font-size:14.5px;color:#555;line-height:1.5}
+.fixed{max-width:760px;margin:22px auto 0;font-size:15px;color:#555}
+.fixed li{margin:8px 0 8px 20px}
+footer{text-align:center;font-size:13px;color:#888;padding:30px 5vw 40px;border-top:1px solid #eee}
+@media(max-width:860px){.three{grid-template-columns:1fr}.arrow{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><img src="logo.png" alt="Henfruit"><span class="chip">Concept by Dhruv Paleja</span></div>
+
+<div class="hero">
+  <h1>Proof in <span class="s">one tap.</span> Eggs in ten minutes.</h1>
+  <p class="sub">Your lab reports are the best thing on henfruit.in, and nobody on a phone can reach them easily. There's also no way to buy: no store link anywhere on the site. Here's the same brand, rebuilt for the phone in someone's hand at the shelf.</p>
+  <div class="ba">
+    <div class="col">
+      <span class="lbl">henfruit.in today, on a phone</span>
+      <div class="phone"><div class="screen before"><img src="before.png" alt="henfruit.in on a phone today"></div></div>
+      <p class="note">The desktop page shrunk to fit: tiny text, "Contact Us" on top of "View Lab Reports", and <b>no buy button</b>.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col">
+      <span class="lbl a">Rebuilt · try it</span>
+      <div class="phone"><div class="screen"><div class="app">
+        <div class="abar"><img src="logo.png" alt="Henfruit"><a class="buy" href="#get">Buy eggs</a></div>
+        <div class="ah"><h2>Our eggs take more exams than a UPSC aspirant. <span class="s">Daily!</span></h2></div>
+        <div class="check">
+          <div class="q">Check your box</div>
+          <div class="h">Type the batch code printed on your tray</div>
+          <div class="row"><input id="code" value="HF-2412-A" aria-label="Batch code"><button id="go">Check</button></div>
+          <div class="card" id="card">
+            <div class="stamp"><b>Paaaassed</b><small id="when">Batch HF-2412-A<br>In-house + third-party screening</small></div>
+            <ul class="tests">
+              <li><span>Antibiotics (incl. Nitrofuran)</span><span>Not detected</span></li>
+              <li><span>Steroids</span><span>Not detected</span></li>
+              <li><span>Hormones</span><span>Not detected</span></li>
+              <li><span>Pesticides</span><span>Not detected</span></li>
+              <li><span>Washed + UV-sanitised</span><span>Yes</span></li>
+            </ul>
+            <a class="rep" href="https://www.henfruit.in/lab-reports" target="_blank" rel="noopener">Open the full lab report →</a>
+          </div>
+        </div>
+        <div class="get" id="get"><div class="t">Get Henfruit now</div>
+          <div class="stores">
+            <a class="st1" href="https://www.bigbasket.com/pb/henfruit/" target="_blank" rel="noopener">bigbasket</a>
+            <a class="st2" href="https://www.swiggy.com/instamart/p/hen-fruit-farm-white-eggs-83PMYFA3IL" target="_blank" rel="noopener">Instamart</a>
+          </div>
+        </div>
+        <div class="prods">
+          <div class="p"><img src="pm.webp" alt="Protein Max"><b>Protein Max</b><small>Highest protein</small></div>
+          <div class="p"><img src="fw.webp" alt="Farm White"><b>Farm White</b><small>Everyday</small></div>
+          <div class="p"><img src="pb.webp" alt="Power Brown"><b>Power Brown</b><small>Brown shell</small></div>
+        </div>
+      </div></div></div>
+      <p class="note">Type a code, see the result card. <b>Demo layout:</b> the results shown are the claims on your own lab-reports page.</p>
+    </div>
+  </div>
+</div>
+
+<section class="s">
+  <h3>Built for the <span class="s2">pan-India</span> push</h3>
+  <p class="lead">The new round is for distribution online and offline. Every new city starts with a shopper who has never heard of Henfruit, holding a tray and a phone.</p>
+  <div class="three">
+    <div class="box"><b>QR on every tray</b><p>Scan, land on that batch's result card. The "takes more exams than a UPSC aspirant" line becomes something a shopper can check in five seconds.</p></div>
+    <div class="box"><b>Buy where they already shop</b><p>One row of store buttons that changes by city as you add bigbasket, Instamart and other partners. Today the site links to none of them.</p></div>
+    <div class="box"><b>Answers when the news scares people</b><p>Your Nitrofuran Q&amp;A is strong. On the rebuilt page it sits inside the result card, where a worried parent actually looks.</p></div>
+  </div>
+</section>
+
+<section class="s" style="padding-top:0">
+  <h3 style="font-size:22px">Also tidied up</h3>
+  <ul class="fixed">
+    <li>On phones the site loads the desktop layout shrunk to fit, so body text renders at a few pixels tall. The rebuild is mobile-first.</li>
+    <li>"Contact Us" floats over "View Lab Reports" on the first screen; the lab report is now one tap away.</li>
+    <li>henfruit.com is a parked "for sale" domain. People who guess .com land on a GoDaddy page, not your eggs.</li>
+  </ul>
+</section>
+
+<footer>Unsolicited concept by Dhruv Paleja, not affiliated with Henfruit. Logo, product images and claims come from henfruit.in (6 Dec 2026). The batch checker is a demo; nothing on this page collects data.</footer>
+
+<script>
+const go=()=>{const c=document.getElementById('code').value.trim().toUpperCase()||'HF-2412-A';
+document.getElementById('when').innerHTML='Batch '+c.replace(/[<>&]/g,'')+'<br>In-house + third-party screening';
+const card=document.getElementById('card');card.classList.remove('on');void card.offsetWidth;card.classList.add('on');};
+document.getElementById('go').onclick=go;
+document.getElementById('code').onkeydown=e=>{if(e.key==='Enter')go()};
+go();
+</script>
+</body>
+</html>
