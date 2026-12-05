@@ -2,166 +2,529 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Henfruit: proof in one tap (concept)</title>
-<meta property="og:title" content="Henfruit: proof in one tap, eggs in ten minutes">
-<meta property="og:description" content="A concept mobile homepage for henfruit.in.">
+<title>Henfruit Eggs | Antibiotic Free Eggs</title>
+<meta name="description" content="Henfruit eggs are tested daily for antibiotics and banned drugs, washed, UV-sanitised and graded. Buy on bigbasket and Swiggy Instamart.">
+<meta property="og:title" content="Henfruit Eggs | Antibiotic Free Eggs">
+<meta property="og:description" content="Our eggs take more exams than a UPSC aspirant, daily.">
 <meta property="og:image" content="https://dhruvpaleja.github.io/henfruit-by-dhruv/og.png">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800;900&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2b2b2b;--org:#f07c1e;--yel:#ffd84a;--paper:#fffaf0;--line:#e9e2d3;--ok:#1d9a5b}
+@font-face{font-family:"Henfruit Hand";src:url(img/henfruit-hand.woff2) format("woff2");font-display:swap}
+:root{
+  --ink:#2f2e2e; --orange:#eb7521; --yolk:#ffda1c; --grey:#636262; --line:#e5e5e5; --sketch:#d9d9d9;
+  --wrap:1180px; --pad:clamp(20px,5vw,64px);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:#fff}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
 a{color:inherit}
-.top{display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;border-bottom:1px solid #eee}
-.top img{height:44px}
-.chip{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--yel);padding:6px 12px;border-radius:99px}
-.hero{background:var(--paper);padding:40px 5vw 54px;border-bottom:3px solid var(--ink)}
-.hero h1{font-weight:900;font-size:clamp(32px,4.4vw,58px);line-height:1.02;text-align:center;text-transform:uppercase;letter-spacing:-.01em}
-.hero h1 .s{font-family:'Caveat Brush',cursive;color:var(--org);text-transform:none;font-weight:400;font-size:1.15em}
-.hero p.sub{text-align:center;max-width:700px;margin:14px auto 0;font-size:17px;color:#555}
-.ba{display:flex;justify-content:center;align-items:flex-start;gap:5vw;margin-top:32px;flex-wrap:wrap}
-.col{display:flex;flex-direction:column;align-items:center;gap:12px}
-.lbl{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
-.lbl.a{background:var(--ink);color:var(--yel);padding:5px 12px;border-radius:99px}
-.phone{width:330px;height:680px;border-radius:44px;background:#111;padding:11px;box-shadow:0 26px 50px rgba(0,0,0,.25)}
-.screen{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff;position:relative}
-.screen.before img{width:100%;display:block}
-.note{font-size:14.5px;max-width:300px;text-align:center;color:#555}
-.note b{color:var(--ink)}
-.arrow{align-self:center;font-family:'Caveat Brush',cursive;font-size:60px;color:var(--org);margin-top:-40px}
-/* app */
-.app{height:100%;overflow-y:auto;scrollbar-width:none;background:#fff}
-.app::-webkit-scrollbar{display:none}
-.abar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px}
-.abar img{height:32px}
-.abar .buy{font-size:12px;font-weight:700;background:var(--org);color:#fff;border-radius:99px;padding:6px 12px;text-decoration:none}
-.ah{padding:6px 16px 0}
-.ah h2{font-weight:900;font-size:24px;line-height:1.05;text-transform:uppercase}
-.ah h2 .s{font-family:'Caveat Brush',cursive;color:var(--org);text-transform:none;font-weight:400;font-size:1.2em}
-.check{margin:12px 16px 0;background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:14px}
-.check .q{font-weight:700;font-size:14px}
-.check .h{font-size:11.5px;color:#777;margin-top:2px}
-.row{display:flex;gap:6px;margin-top:10px}
-.row input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;font:500 14px Poppins,sans-serif;text-transform:uppercase}
-.row button{border:0;background:var(--ink);color:var(--yel);font:700 13px Poppins,sans-serif;border-radius:10px;padding:0 12px;cursor:pointer}
-.card{margin-top:12px;display:none;animation:pop .35s ease both}
-.card.on{display:block}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.stamp{display:flex;align-items:center;gap:8px}
-.stamp b{font-family:'Caveat Brush',cursive;font-size:30px;color:var(--org);transform:rotate(-4deg)}
-.stamp small{font-size:11px;color:#666;line-height:1.25}
-.tests{list-style:none;margin-top:6px}
-.tests li{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-bottom:1px dashed var(--line)}
-.tests li span:last-child{color:var(--ok);font-weight:600}
-.card a.rep{display:block;margin-top:9px;font-size:12px;font-weight:600;text-align:center}
-.get{padding:14px 16px 4px}
-.get .t{font-weight:800;font-size:15px}
-.stores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.stores a{display:block;text-decoration:none;border-radius:12px;padding:10px;font-weight:700;font-size:13px;text-align:center}
-.st1{background:#84c225;color:#fff}.st2{background:#fc8019;color:#fff}
-.prods{display:flex;gap:10px;overflow-x:auto;padding:12px 16px 18px;scrollbar-width:none}
-.prods::-webkit-scrollbar{display:none}
-.p{flex:0 0 120px;background:var(--paper);border-radius:14px;padding:8px;text-align:center}
-.p img{width:100%;height:90px;object-fit:contain}
-.p b{display:block;font-size:12.5px;margin-top:4px}
-.p small{font-size:10.5px;color:#777}
-/* sections */
-section.s{padding:54px 5vw;max-width:1120px;margin:0 auto}
-.s h3{font-weight:900;font-size:clamp(24px,2.8vw,36px);text-transform:uppercase;text-align:center}
-.s h3 .s2{font-family:'Caveat Brush',cursive;color:var(--org);text-transform:none;font-weight:400}
-.s p.lead{text-align:center;max-width:680px;margin:10px auto 0;color:#555}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
-.box{border:2px solid var(--ink);border-radius:18px;padding:22px;background:#fff;box-shadow:5px 5px 0 var(--yel)}
-.box b{display:block;font-size:17px;margin-bottom:6px}
-.box p{font-size:14.5px;color:#555;line-height:1.5}
-.fixed{max-width:760px;margin:22px auto 0;font-size:15px;color:#555}
-.fixed li{margin:8px 0 8px 20px}
-footer{text-align:center;font-size:13px;color:#888;padding:30px 5vw 40px;border-top:1px solid #eee}
-@media(max-width:860px){.three{grid-template-columns:1fr}.arrow{display:none}}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);position:relative}
+.display{font-weight:900;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em;font-size:clamp(38px,6.4vw,82px)}
+.hand{font-variant-ligatures:none;font-family:"Henfruit Hand",Poppins,cursive;color:var(--orange);font-weight:400;text-transform:none;letter-spacing:0}
+.lede{font-size:clamp(16px,1.45vw,20px);color:var(--grey);max-width:34em}
+.lede b,.lede strong{color:var(--orange);font-weight:700}
+.quip{font-variant-ligatures:none;font-family:"Henfruit Hand",Poppins,cursive;font-size:clamp(20px,1.9vw,26px);line-height:1.25;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:14px;letter-spacing:.12em;padding:13px 34px;border-radius:999px;border:2px solid var(--ink);transition:background .2s,color .2s}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff}
+.btn.org{background:var(--orange);border-color:var(--orange)}
+.btn.org:hover{background:#fff;color:var(--orange)}
+.sketch{position:absolute;pointer-events:none;user-select:none;opacity:.9}
+section{position:relative}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.nav .logo img{height:56px;width:auto}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:14px}
+.nav ul a{text-decoration:none;text-transform:uppercase;letter-spacing:.02em}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--orange)}
+.nav .right{display:flex;align-items:center;gap:14px}
+.nav .btn{padding:10px 22px;font-size:13px;letter-spacing:.08em}
+.menu{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer}
+.menu span{display:block;width:24px;height:2px;background:var(--ink);margin:5px auto;transition:.2s}
+.drawer{display:none}
+
+/* hero */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,80px)}
+.hero .display{max-width:13em}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,60px);align-items:end;margin-top:clamp(18px,3vw,36px)}
+.passed{font-size:clamp(48px,6vw,78px);line-height:1;display:inline-block;transform:rotate(-3deg)}
+.stroke{width:min(300px,70%);margin:-2px 0 22px 30px}
+.hero .lede{margin-bottom:28px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.vert{position:absolute;left:calc(var(--pad) * -1 + 8px);bottom:40px;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:900;font-size:64px;color:#e8e8e8;line-height:1;letter-spacing:.01em}
+.vert .hand{color:#e8e8e8}
+
+/* buy band */
+.buy{background:var(--yolk)}
+.buy .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+.buy p{font-weight:700;font-size:clamp(17px,1.6vw,22px)}
+.buy p span{font-weight:400}
+.stores{display:flex;gap:10px;flex-wrap:wrap}
+.store{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:9px 20px 9px 12px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .15s}
+.store:hover{transform:translateY(-2px)}
+.store i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px;font-weight:800}
+.store .bb{background:#84c225}.store .im{background:#fc8019}
+
+/* trust */
+.trust{padding:clamp(56px,8vw,110px) 0}
+.trust-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.trust .display .hand{font-size:.78em;margin-left:.15em;vertical-align:.05em}
+.trust .lede{margin:22px 0 26px}
+.wash{display:flex;align-items:center;gap:16px}
+.wash img{width:78px;height:78px}
+.spin{width:min(420px,100%);justify-self:center}
+
+/* problem */
+.problem{padding:clamp(40px,6vw,90px) 0}
+.problem-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,70px);align-items:center}
+.problem .kicker{font-size:clamp(40px,4.6vw,62px);display:inline-block;transform:rotate(-4deg);margin-bottom:6px}
+.problem .lede{margin:26px 0 18px}
+.problem small{display:block;color:var(--grey);font-size:16px;margin-top:10px}
+
+/* mess */
+.mess{padding:clamp(56px,8vw,110px) 0}
+.mess-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.mess .display .hand{display:block;font-size:.95em;margin:.08em 0 0 1.4em}
+.nos{font-variant-ligatures:none;font-family:"Henfruit Hand",cursive;color:var(--orange);font-size:clamp(26px,2.5vw,34px);line-height:1.25;margin:4px 0 0 0}
+.nos span{display:block}
+.nos span:nth-child(2){padding-left:.6em}.nos span:nth-child(3){padding-left:1.2em}
+.mess .lede{margin-top:22px}
+.mess .lede + .lede{margin-top:14px}
+.hen{width:min(460px,100%);justify-self:center}
+
+/* lab */
+.lab{background:#fafafa;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(56px,7vw,96px) 0}
+.lab-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.lab .display{font-size:clamp(34px,4.6vw,60px)}
+.lab .display .hand{display:block;font-size:.85em}
+.lab .lede{margin:20px 0 26px}
+.qa{border-top:2px solid var(--ink)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-weight:700;font-size:clamp(16px,1.4vw,19px)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font-weight:400;font-size:26px;line-height:1;color:var(--orange);transition:transform .2s}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa p{padding:0 0 20px;color:var(--grey);max-width:40em}
+.qa p strong{color:var(--ink)}
+.reports{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.reports .btn{padding:12px 22px;letter-spacing:.06em}
+.nos-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-weight:800;font-size:14px;letter-spacing:.06em}
+.nos-row span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-right:8px;vertical-align:middle}
+
+/* anatomy */
+.anatomy{padding:clamp(56px,8vw,110px) 0}
+.anatomy .display .hand{font-size:.9em;margin-left:.1em}
+.wheel{display:grid;grid-template-columns:1fr minmax(260px,440px) 1fr;gap:clamp(16px,3vw,40px);align-items:center;margin-top:clamp(30px,4vw,56px)}
+.wheel ul{list-style:none;display:grid;gap:clamp(18px,2.4vw,34px)}
+.wheel li{font-size:clamp(14px,1.2vw,17px);padding-bottom:10px;background:radial-gradient(circle,var(--orange) 1.4px,transparent 1.6px) 0 100%/9px 4px repeat-x}
+.wheel ul:first-child li{text-align:right}
+
+/* gpt */
+.gpt-card .clip{padding:clamp(18px,3vw,36px)}
+.gpt-top{font-weight:600;font-size:15px;display:flex;align-items:baseline;gap:10px;margin-bottom:18px}
+.gpt-top span{font-weight:400;font-size:12px;color:var(--grey)}
+.ask{background:#f4f4f4;border-radius:20px;padding:16px 20px;margin-left:auto;max-width:720px;font-size:15px;line-height:1.6}
+.ask ol{padding-left:1.3em;margin:8px 0}
+.ans{margin-top:22px;padding-left:1.1em;font-size:16px;line-height:1.65;font-style:italic;color:#222}
+.ans li{margin-bottom:10px}.ans b{font-style:italic;font-weight:700;color:var(--ink)}
+@media(max-width:700px){.ask{font-size:14px}.ans{font-size:15px}.gpt-card:not(.open) .ask ol,.gpt-card:not(.open) .ask p+ol+p{display:none}.gpt-card:not(.open) .ask p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.gpt-card .clip{max-height:640px}}
+
+.gpt{padding:clamp(40px,6vw,90px) 0}
+.gpt .display{max-width:15em}
+.gpt .display .hand{font-size:.85em;margin-left:.1em}
+.gpt-card{margin-top:clamp(26px,3vw,40px);border:1px solid var(--line);border-radius:22px;overflow:hidden;position:relative;max-width:980px}
+.gpt-card .clip{max-height:520px;overflow:hidden;transition:max-height .5s ease}
+.gpt-card.open .clip{max-height:2400px}
+.gpt-card .fade{position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(transparent,#fff 70%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px}
+.gpt-card.open .fade{position:static;height:auto;background:none;padding:18px}
+
+/* journey */
+.journey{padding:clamp(40px,6vw,90px) 0}
+.journey .display .hand{font-size:.95em}
+.journey .lede{margin:20px 0 28px;max-width:46em}
+.film{border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;max-width:1040px}
+.film video{width:100%;height:100%;object-fit:cover}
+
+/* promise */
+.promise{padding:clamp(56px,8vw,110px) 0}
+.promise-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.promise .display .hand{font-size:.85em;margin-left:.1em}
+.promise .copy{margin-top:24px;display:grid;gap:16px;max-width:32em}
+.promise .copy p{color:var(--grey);font-size:clamp(16px,1.35vw,19px)}
+.promise .copy p.sign{color:var(--orange);font-weight:700}
+.promise .copy a{color:var(--ink);font-weight:600}
+.promise .egg{width:min(380px,90%);justify-self:center}
+
+/* products */
+.products{padding:clamp(40px,6vw,90px) 0 clamp(56px,7vw,100px)}
+.products .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.products .head .quip{color:var(--grey)}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px);margin-top:clamp(28px,4vw,50px)}
+.pack{text-align:center}
+.pack img{width:100%;max-width:330px;margin:0 auto;transition:transform .3s}
+.pack:hover img{transform:translateY(-6px) rotate(-1.5deg)}
+.pack h3{font-weight:500;font-size:clamp(18px,1.6vw,22px);margin-top:8px}
+.pack p{color:var(--grey);font-size:14.5px;margin:2px 0 14px}
+.pack a{font-weight:600;font-size:14px;text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:2px}
+
+/* reviews */
+.reviews{padding:clamp(40px,6vw,90px) 0}
+.reviews .display .hand{font-size:.9em;margin-left:.1em}
+.reviews .ps{color:var(--grey);margin-top:18px}
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:clamp(26px,3vw,40px)}
+.tile{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:9/16;background:#eee}
+.tile video,.tile img{width:100%;height:100%;object-fit:cover}
+.tile button{position:absolute;inset:0;border:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));cursor:pointer;display:flex;align-items:flex-end;justify-content:flex-start;padding:14px;color:#fff;font:600 14px Poppins,sans-serif}
+.tile button::before{content:"";width:46px;height:46px;border-radius:50%;background:var(--yolk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%232f2e2e'/%3E%3C/svg%3E") center/22px no-repeat;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.tile.playing button{display:none}
+
+/* promise icons + quote */
+.badges{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;padding:clamp(36px,5vw,60px) 0;text-align:center}
+.badges img{width:44px;height:44px;margin:0 auto 10px;object-fit:contain}
+.badges span{font-size:14.5px}
+.band{background:var(--orange);color:#fff}
+.band blockquote{font-style:italic;font-size:clamp(19px,2vw,26px);text-align:center;padding:clamp(40px,5vw,64px) var(--pad);max-width:900px;margin:0 auto;line-height:1.4}
+.band blockquote b{font-weight:700}
+.band blockquote::before,.band blockquote::after{content:"\201C";color:var(--yolk);font-style:normal;font-weight:700;font-size:1.6em;line-height:0;vertical-align:-.3em;margin-right:.15em}
+.band blockquote::after{content:"\201D";margin:0 0 0 .1em}
+
+/* before/after */
+.compare{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--line)}
+.compare h2{font-weight:800;font-size:clamp(24px,2.4vw,32px)}
+.compare > .wrap > p{color:var(--grey);margin-top:8px;max-width:44em}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,330px));gap:clamp(20px,4vw,60px);margin-top:30px}
+.shots figure{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.shots img{width:100%;height:auto}
+.shots figcaption{padding:12px 16px;font-size:14px;border-top:1px solid var(--line)}
+.shots figcaption b{display:block}
+
+footer{background:#fff;color:var(--ink);font-size:14.5px;border-top:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px;padding:clamp(40px,5vw,64px) 0 30px}
+.foot img{height:62px;width:auto;margin-bottom:14px}
+.foot h4{color:var(--ink);font-size:14px;letter-spacing:.06em;margin-bottom:12px;font-weight:700}
+.foot ul{list-style:none;display:grid;gap:8px}
+.foot a{text-decoration:none;color:var(--grey)}
+.foot a:hover{color:var(--orange)}
+.legal{border-top:1px solid var(--line);padding:18px 0 26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--grey)}
+
+/* responsive */
+@media (max-width:980px){
+  .nav ul{display:none}
+  .menu{display:block}
+  .drawer[data-open="true"]{display:block;border-top:1px solid var(--line);background:#fff}
+  .drawer ul{list-style:none;padding:10px var(--pad) 20px}
+  .drawer a{display:block;padding:12px 0;text-decoration:none;text-transform:uppercase;font-size:15px;border-bottom:1px solid var(--line)}
+  .hero-grid,.trust-grid,.problem-grid,.mess-grid,.lab-grid,.promise-grid{grid-template-columns:1fr}
+  .hero-grid .art{order:2}
+  .problem-grid .art{order:2;max-width:320px;margin:0 auto}
+  .vert{display:none}
+  .wheel{grid-template-columns:1fr}
+  .wheel .disc{order:-1;max-width:360px;margin:0 auto}
+  .wheel ul{grid-template-columns:1fr 1fr}
+  .wheel ul:first-child li{text-align:left}
+  .wall{grid-template-columns:repeat(2,1fr)}
+  .badges{grid-template-columns:repeat(3,1fr);row-gap:26px}
+  .foot{grid-template-columns:1fr 1fr}
+  .sketch{display:none}
+  .hero-grid .art img{max-width:330px;margin:0 auto}
+  .spin{max-width:260px}
+  .hen{max-width:300px}
+  .promise .egg{max-width:240px}
+  .problem-grid .art{max-width:240px}
+  .wheel .disc{max-width:300px}
+  .shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);padding:0 var(--pad) 8px}
+  .pack{flex:0 0 62%;scroll-snap-align:center}
+}
+@media (max-width:560px){
+  .nav{height:66px}
+  .nav .logo img{height:46px}
+  .nav .btn{padding:9px 16px}
+  .shots{grid-template-columns:1fr 1fr;gap:12px}
+  .foot{grid-template-columns:1fr}
+  .buy .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="top"><img src="logo.png" alt="Henfruit"><span class="chip">Concept by Dhruv Paleja</span></div>
 
-<div class="hero">
-  <h1>Proof in <span class="s">one tap.</span> Eggs in ten minutes.</h1>
-  <p class="sub">Your lab reports are the best thing on henfruit.in, and nobody on a phone can reach them easily. There's also no way to buy: no store link anywhere on the site. Here's the same brand, rebuilt for the phone in someone's hand at the shelf.</p>
-  <div class="ba">
-    <div class="col">
-      <span class="lbl">henfruit.in today, on a phone</span>
-      <div class="phone"><div class="screen before"><img src="before.png" alt="henfruit.in on a phone today"></div></div>
-      <p class="note">The desktop page shrunk to fit: tiny text, "Contact Us" on top of "View Lab Reports", and <b>no buy button</b>.</p>
-    </div>
-    <div class="arrow">→</div>
-    <div class="col">
-      <span class="lbl a">Rebuilt · try it</span>
-      <div class="phone"><div class="screen"><div class="app">
-        <div class="abar"><img src="logo.png" alt="Henfruit"><a class="buy" href="#get">Buy eggs</a></div>
-        <div class="ah"><h2>Our eggs take more exams than a UPSC aspirant. <span class="s">Daily!</span></h2></div>
-        <div class="check">
-          <div class="q">Check your box</div>
-          <div class="h">Type the batch code printed on your tray</div>
-          <div class="row"><input id="code" value="HF-2412-A" aria-label="Batch code"><button id="go">Check</button></div>
-          <div class="card" id="card">
-            <div class="stamp"><b>Paaaassed</b><small id="when">Batch HF-2412-A<br>In-house + third-party screening</small></div>
-            <ul class="tests">
-              <li><span>Antibiotics (incl. Nitrofuran)</span><span>Not detected</span></li>
-              <li><span>Steroids</span><span>Not detected</span></li>
-              <li><span>Hormones</span><span>Not detected</span></li>
-              <li><span>Pesticides</span><span>Not detected</span></li>
-              <li><span>Washed + UV-sanitised</span><span>Yes</span></li>
-            </ul>
-            <a class="rep" href="https://www.henfruit.in/lab-reports" target="_blank" rel="noopener">Open the full lab report →</a>
-          </div>
-        </div>
-        <div class="get" id="get"><div class="t">Get Henfruit now</div>
-          <div class="stores">
-            <a class="st1" href="https://www.bigbasket.com/pb/henfruit/" target="_blank" rel="noopener">bigbasket</a>
-            <a class="st2" href="https://www.swiggy.com/instamart/p/hen-fruit-farm-white-eggs-83PMYFA3IL" target="_blank" rel="noopener">Instamart</a>
-          </div>
-        </div>
-        <div class="prods">
-          <div class="p"><img src="pm.webp" alt="Protein Max"><b>Protein Max</b><small>Highest protein</small></div>
-          <div class="p"><img src="fw.webp" alt="Farm White"><b>Farm White</b><small>Everyday</small></div>
-          <div class="p"><img src="pb.webp" alt="Power Brown"><b>Power Brown</b><small>Brown shell</small></div>
-        </div>
-      </div></div></div>
-      <p class="note">Type a code, see the result card. <b>Demo layout:</b> the results shown are the claims on your own lab-reports page.</p>
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Henfruit home"><img src="logo.png" alt="Henfruit" width="185" height="96"></a>
+    <ul>
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="#lab">Lab reports</a></li>
+      <li><a href="#products">Our products</a></li>
+      <li><a href="https://www.henfruit.in/faq">FAQs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="right">
+      <a class="btn org" href="#buy">Buy eggs</a>
+      <button class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
     </div>
   </div>
+  <nav class="drawer" id="drawer" data-open="false">
+    <ul>
+      <li><a href="#lab">Lab reports</a></li>
+      <li><a href="#products">Our products</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="https://www.henfruit.in/faq">FAQs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="vert" aria-hidden="true">Safe <span class="hand">&amp;</span> Tested</div>
+    <h1 class="display">Our eggs take more exams than a UPSC aspirant, daily!</h1>
+    <div class="hero-grid">
+      <div>
+        <span class="hand passed">Paaaaassssed</span>
+        <img class="stroke" src="img/stroke.png" alt="" width="302" height="64">
+        <p class="lede">We test our eggs daily so you don't have to guess what you are eating. From antibiotics, banned drugs and freshness to <strong>Mom's approval</strong>.</p>
+        <div class="ctas">
+          <a class="btn" href="#lab">View lab reports</a>
+          <a class="btn alt" href="#buy">Where to buy</a>
+        </div>
+      </div>
+      <div class="art"><img src="img/scientist.webp" alt="Illustration of a scientist testing eggs in a lab" width="1040" height="654"></div>
+    </div>
+  </div>
+</section>
+
+<section class="buy" id="buy" aria-label="Where to buy">
+  <div class="wrap">
+    <p>Get Henfruit eggs delivered <span>on the apps you already use.</span></p>
+    <div class="stores">
+      <a class="store" href="https://www.bigbasket.com/pb/henfruit/" target="_blank" rel="noopener"><i class="bb">bb</i>bigbasket</a>
+      <a class="store" href="https://www.swiggy.com/instamart/p/hen-fruit-farm-white-eggs-83PMYFA3IL" target="_blank" rel="noopener"><i class="im">IM</i>Swiggy Instamart</a>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <img class="sketch" src="img/rooster.png" alt="" style="left:2%;bottom:6%;width:150px">
+  <div class="wrap trust-grid">
+    <div>
+      <h2 class="display">Eggs you can trust <span class="hand">MAA Kasam!</span></h2>
+      <p class="lede">We sort, wash, and sanitise every Henfruit egg using world-class technology to give you a cleaner, safer, higher-protein egg, <strong>free from banned drugs, myths, and mystery.</strong></p>
+      <div class="wash"><img src="img/egg-wash.webp" alt="" width="78" height="78"><p class="quip">We wash our eggs.<br>Others just wash their hands.</p></div>
+    </div>
+    <img class="spin" src="img/egg-spin.webp" alt="A clean white Henfruit egg turning" width="520" height="520" loading="lazy">
+  </div>
+</section>
+
+<section class="problem">
+  <img class="sketch" src="img/detective-sketch.png" alt="" style="right:1%;bottom:4%;width:220px">
+  <div class="wrap problem-grid">
+    <div class="art"><img src="img/detective-egg.webp" alt="An egg detective with a magnifying glass" width="700" height="983" loading="lazy"></div>
+    <div>
+      <span class="hand kicker">The Problem?</span>
+      <h2 class="display">We've been eating mystery eggs.</h2>
+      <p class="lede">Most eggs in India travel from farm to plate unwashed, ungraded, filled with <strong>antibiotics</strong> and totally untraceable. They sit in godowns, soak in heat, and pass through <strong>more hands than a ₹10 note.</strong></p>
+      <p class="quip">That's not breakfast. That's bad stomach on a toast!</p>
+      <small>(psst. Dirtier than a toilet seat!)</small>
+    </div>
+  </div>
+</section>
+
+<section class="mess">
+  <img class="sketch" src="img/sun.png" alt="" style="left:1%;top:42%;width:150px">
+  <div class="wrap mess-grid">
+    <div>
+      <h2 class="display">So we decided to clean up the <span class="hand">mess.</span></h2>
+      <p class="nos"><span>No germs.</span><span>No antibiotics.</span><span>No drama.</span></p>
+      <p class="lede">At Henfruit, every egg goes through a world-class spa day: washed, UV-sanitised, and sorted by smart machines. But we don't start at the machine.</p>
+      <p class="lede">We start with the Queen of the kingdom, the Hen, feeding her human-grade, nutrient-rich feed so she lays eggs packed with the highest protein in town. <strong>All that, and not even a whiff of antibiotics.</strong></p>
+      <p class="quip" style="margin-top:18px">People say "read between the lines."<br>We just wiped them clean.</p>
+    </div>
+    <img class="hen" src="img/queen-hen.webp" alt="A hen wearing a crown, sitting on a velvet cushion" width="873" height="960" loading="lazy">
+  </div>
+</section>
+
+<section class="lab" id="lab">
+  <div class="wrap lab-grid">
+    <div>
+      <h2 class="display">Safe &amp; high quality eggs <span class="hand">you can always trust!</span></h2>
+      <p class="lede">Every batch is screened in-house and by a third-party lab. Here's what people have been asking us since the egg safety news.</p>
+      <div class="reports">
+        <a class="btn" href="https://www.henfruit.in/lab-reports" target="_blank" rel="noopener">In-house report</a>
+        <a class="btn alt" href="https://www.henfruit.in/lab-reports" target="_blank" rel="noopener">Third-party report</a>
+      </div>
+      <div class="nos-row"><span>No antibiotics</span><span>No hormones</span><span>No steroids</span><span>No pesticides</span></div>
+    </div>
+    <div class="qa">
+      <details open><summary>Are Henfruit eggs safe to eat right now?</summary><p><strong>Yes.</strong> If it's reached you with the Henfruit name on it, it has gone through our safety checks and quality screening. That's non-negotiable for us.</p></details>
+      <details><summary>Are Henfruit eggs impacted by the recent egg safety concern in the news?</summary><p><strong>No.</strong> We understand why this news is unsettling, but based on the checks we run and the results we've seen, Henfruit eggs are not impacted.</p></details>
+      <details><summary>Was Nitrofuran found in Henfruit eggs?</summary><p><strong>No.</strong> We screen for Nitrofuran and all other known antibiotics and banned drugs. Henfruit stems from the golden rule of no antibiotics, steroids or hormones. Now and never.</p></details>
+      <details><summary>Were any antibiotics found in Henfruit eggs?</summary><p><strong>No.</strong> Our residue screening has not shown antibiotic residues whatsoever.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="anatomy">
+  <div class="wrap">
+    <h2 class="display">Henfruit: anatomy of a better <span class="hand">Egg</span></h2>
+    <div class="wheel">
+      <ul>
+        <li>Customer experience is our top priority: direct access to the founder for accountability</li>
+        <li>Higher nutrition value, protein rich</li>
+        <li>Washed &amp; sanitised</li>
+        <li>Raised in family-owned farms</li>
+        <li>Orange yolk</li>
+      </ul>
+      <img class="disc" src="img/anatomy-wheel.webp" alt="Wheel of ten Henfruit egg qualities around an egg with a tick" width="912" height="914" loading="lazy">
+      <ul>
+        <li>No antibiotic, steroids &amp; hormones</li>
+        <li>Traceable eggs</li>
+        <li>Farm fresh</li>
+        <li>Human-grade feed</li>
+        <li>Sorted and graded using the most advanced technology</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="gpt">
+  <div class="wrap">
+    <h2 class="display">What difference are we creating in your life? <span class="hand">We asked GPT!</span></h2>
+    <div class="gpt-card" id="gpt">
+      <div class="clip">
+        <div class="gpt-top">ChatGPT <span>shared conversation</span></div>
+        <div class="ask"><p>We at Henfruit are sorting, grading, washing and UV sanitising using MOBA machines on the day of laying. We also ensure that our hens get the best treatment and feed them with top quality human grade feed with no antibiotics, steroids or hormones.</p><ol><li>What difference does that create? Will it be more healthier for our customers?</li><li>Will cleaner and sanitised eggs mean lower probability of food poisoning and digestion issues?</li></ol><p>Give me a short clear and crisp answer in bullet points compared to other eggs in the Indian market</p></div>
+        <ul class="ans">
+          <li><b>Your eggs are cleaner.</b> Washing and UV on the day of laying removes most dirt and surface bacteria. Most eggs in India stay unwashed, dusty, and handled many times.</li>
+          <li><b>Lower risk of contamination.</b> A clean shell carries fewer pathogens. This reduces chances of food-borne illness, cross-contamination in the kitchen, and stomach issues caused by handling dirty shells.</li>
+          <li><b>More consistent freshness.</b> Same-day sorting and grading by a MOBA line keeps age, weight, and quality uniform. Typical market eggs vary a lot in age and handling.</li>
+          <li><b>Safer for families.</b> UV sanitisation cuts surface bacteria further. This lowers the probability of salmonella transfer from shell to food, which is a common pathway in India.</li>
+          <li><b>Better digestibility.</b> Cleaner eggs do not irritate the stomach. Dirt and bacteria on shells can enter food when cracked; your process reduces that.</li>
+          <li><b>Higher nutrition integrity.</b> Healthy hens and human-grade feed without antibiotics, steroids, or hormones give cleaner protein and more stable nutrient levels. Many regular eggs come from inconsistent feed and often antibiotic-exposed birds.</li>
+          <li><b>Better taste and smell.</b> Clean handling and fresher processing avoid the off-odours that come from older or dirty eggs.</li>
+        </ul>
+      </div>
+      <div class="fade"><button class="btn" type="button" id="gptBtn">Read the full answer</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="journey">
+  <img class="sketch" src="img/fried-egg.png" alt="" style="left:1%;top:6%;width:160px">
+  <div class="wrap">
+    <h2 class="display">Henfruit egg journey from <span class="hand">farm to table!</span></h2>
+    <p class="lede">At Henfruit, every egg goes through a 6-stage cleaning and UV sanitation process, so your breakfast begins pure. <strong>What's on the outside matters as much as the inside.</strong></p>
+    <div class="film"><video controls preload="metadata" playsinline src="https://video.wixstatic.com/video/28eaf7_bb75264741c64ae4bb92b582d1a3bf41/720p/mp4/file.mp4#t=4"></video></div>
+  </div>
+</section>
+
+<section class="promise">
+  <img class="sketch" src="img/heart.png" alt="" style="left:1%;top:8%;width:170px">
+  <img class="sketch" src="img/rock-hand.png" alt="" style="right:2%;bottom:6%;width:150px">
+  <div class="wrap promise-grid">
+    <div>
+      <h2 class="display">Our <span class="hand">Promise</span></h2>
+      <div class="copy">
+        <p>We don't sell eggs. We sell peace of mind, one spotless shell at a time.</p>
+        <p>Every Henfruit egg is born from better feed, better science, and better nutrition. No antibiotics. No shortcuts. No mystery. Just fresh, clean, protein-packed, better-for-you eggs.</p>
+        <p>We're confident in what we sell, so here is our number: <a href="tel:+919990544449">+91 99905 44449</a>. In case we ever go wrong, we don't shy away from taking responsibility.</p>
+        <p class="sign">Whatever we do, we do it honestly and transparently. That's the Henfruit promise.</p>
+      </div>
+      <a class="btn" href="#lab" style="margin-top:28px">View lab reports</a>
+    </div>
+    <img class="egg" src="img/promise-egg.webp" alt="Cartoon egg in sunglasses holding a candle" width="760" height="944" loading="lazy">
+  </div>
+</section>
+
+<section class="products" id="products">
+  <img class="sketch" src="img/tray.png" alt="" style="left:1%;top:0;width:170px">
+  <img class="sketch" src="img/breakfast.png" alt="" style="right:1%;bottom:14%;width:200px">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display">Our products:</h2>
+      <p class="quip">Different shells. Same clean science.</p>
+    </div>
+    <div class="shelf">
+      <div class="pack"><img src="img/prod-pm.webp" alt="Henfruit Protein Max eggs, 30 pack" width="540" height="720" loading="lazy"><h3>Protein Max</h3><p>Our highest-protein egg</p><a href="https://www.bigbasket.com/pb/henfruit/" target="_blank" rel="noopener">Buy on bigbasket</a></div>
+      <div class="pack"><img src="img/prod-fw.webp" alt="Henfruit Farm White eggs, 30 pack" width="540" height="720" loading="lazy"><h3>Farm White</h3><p>The everyday white egg</p><a href="https://www.swiggy.com/instamart/p/hen-fruit-farm-white-eggs-83PMYFA3IL" target="_blank" rel="noopener">Buy on Instamart</a></div>
+      <div class="pack"><img src="img/prod-pb.webp" alt="Henfruit Power Brown eggs, 30 pack" width="540" height="720" loading="lazy"><h3>Power Brown</h3><p>Brown shell, same clean science</p><a href="https://www.bigbasket.com/pb/henfruit/" target="_blank" rel="noopener">Buy on bigbasket</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <img class="sketch" src="img/megaphone.png" alt="" style="left:1%;top:16%;width:150px">
+  <img class="sketch" src="img/stars.png" alt="" style="right:1%;top:40%;width:160px">
+  <div class="wrap">
+    <h2 class="display">The reviews that made our hens <span class="hand">Blush</span></h2>
+    <p class="ps">(P.S. The section our team reads on a bad day)</p>
+    <div class="wall">
+      <div class="tile"><video preload="metadata" playsinline src="https://video.wixstatic.com/video/28eaf7_97f33ba13b274642aaa37162b8450069/480p/mp4/file.mp4#t=1"></video><button type="button" aria-label="Play Renu Dhawan's review">Renu Dhawan</button></div>
+      <div class="tile"><img src="img/review-chat3.webp" alt="WhatsApp message from a customer praising Henfruit" loading="lazy"></div>
+      <div class="tile"><video preload="metadata" playsinline src="https://video.wixstatic.com/video/28eaf7_85a475970a884bd888102c4e7a925f62/480p/mp4/file.mp4#t=1"></video><button type="button" aria-label="Play customer review video">Watch review</button></div>
+      <div class="tile"><video preload="metadata" playsinline src="https://video.wixstatic.com/video/28eaf7_34aba1f6997c458d98a593e27ae690fd/480p/mp4/file.mp4#t=1"></video><button type="button" aria-label="Play customer review video">Watch review</button></div>
+      <div class="tile"><img src="img/review-chat1.webp" alt="Customer WhatsApp review of Henfruit eggs" loading="lazy"></div>
+      <div class="tile"><video preload="metadata" playsinline src="https://video.wixstatic.com/video/28eaf7_4391e35d87cd4a5bb0e04fefcece869a/480p/mp4/file.mp4#t=1"></video><button type="button" aria-label="Play customer review video">Watch review</button></div>
+      <div class="tile"><img src="img/review-chat2.webp" alt="Customer WhatsApp chat about Henfruit eggs" loading="lazy"></div>
+      <div class="tile"><video preload="metadata" playsinline src="https://video.wixstatic.com/video/28eaf7_f9a205f89b7e4ed0a5a97a25650f5982/480p/mp4/file.mp4#t=1"></video><button type="button" aria-label="Play customer review video">Watch review</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap badges" aria-label="Henfruit standards">
+  <div><img src="img/icon70.png" alt=""><span>No Hormones</span></div>
+  <div><img src="img/icon71.png" alt=""><span>No Steroids</span></div>
+  <div><img src="img/icon72.png" alt=""><span>No Antibiotics</span></div>
+  <div><img src="img/icon73.png" alt=""><span>High Protein</span></div>
+  <div><img src="img/icon74.png" alt=""><span>Farm Fresh</span></div>
+  <div><img src="img/icon75.png" alt=""><span>UV Sanitised</span></div>
 </div>
 
-<section class="s">
-  <h3>Built for the <span class="s2">pan-India</span> push</h3>
-  <p class="lead">The new round is for distribution online and offline. Every new city starts with a shopper who has never heard of Henfruit, holding a tray and a phone.</p>
-  <div class="three">
-    <div class="box"><b>QR on every tray</b><p>Scan, land on that batch's result card. The "takes more exams than a UPSC aspirant" line becomes something a shopper can check in five seconds.</p></div>
-    <div class="box"><b>Buy where they already shop</b><p>One row of store buttons that changes by city as you add bigbasket, Instamart and other partners. Today the site links to none of them.</p></div>
-    <div class="box"><b>Answers when the news scares people</b><p>Your Nitrofuran Q&amp;A is strong. On the rebuilt page it sits inside the result card, where a worried parent actually looks.</p></div>
+<div class="band"><blockquote>From farm to fork, every egg is a promise of <b>Purity</b>, <b>Precision</b>, and <b>Perfection</b>.</blockquote></div>
+
+<section class="compare" aria-label="Before and after on a phone">
+  <div class="wrap">
+    <h2>henfruit.in on a phone, before and after</h2>
+    <p>The live site loads the desktop layout shrunk to fit a phone, the Contact button sits on top of "View lab reports", and nothing says where to buy. This version is built phone-first, with the same words, art and colours.</p>
+    <div class="shots">
+      <figure><img src="before.png" alt="henfruit.in today on a 390px phone" width="390" height="844" loading="lazy"><figcaption><b>Today</b>Desktop page squeezed onto a phone</figcaption></figure>
+      <figure><img src="after-mobile.png" alt="This rebuild on a 390px phone" width="390" height="844" loading="lazy"><figcaption><b>Rebuilt</b>Readable, with Buy eggs on every screen</figcaption></figure>
+    </div>
   </div>
 </section>
+</main>
 
-<section class="s" style="padding-top:0">
-  <h3 style="font-size:22px">Also tidied up</h3>
-  <ul class="fixed">
-    <li>On phones the site loads the desktop layout shrunk to fit, so body text renders at a few pixels tall. The rebuild is mobile-first.</li>
-    <li>"Contact Us" floats over "View Lab Reports" on the first screen; the lab report is now one tap away.</li>
-    <li>henfruit.com is a parked "for sale" domain. People who guess .com land on a GoDaddy page, not your eggs.</li>
-  </ul>
-</section>
-
-<footer>Unsolicited concept by Dhruv Paleja, not affiliated with Henfruit. Logo, product images and claims come from henfruit.in (6 Dec 2026). The batch checker is a demo; nothing on this page collects data.</footer>
+<footer id="contact">
+  <div class="wrap foot">
+    <div>
+      <img src="logo.png" alt="Henfruit" width="185" height="96">
+      <p>Fresh, clean, protein-packed eggs from family-owned farms in Haryana.</p>
+    </div>
+    <div><h4>Explore</h4><ul><li><a href="#lab">Lab reports</a></li><li><a href="#products">Our products</a></li><li><a href="https://www.henfruit.in/faq">FAQs</a></li><li><a href="https://www.henfruit.in/privacy-policy-and-t-cs">Privacy Policy and T&amp;Cs</a></li></ul></div>
+    <div><h4>Talk to us</h4><ul><li><a href="mailto:wecare@henfruit.in">wecare@henfruit.in</a></li><li><a href="tel:+919990544449">+91 99905 44449</a></li><li><a href="https://www.henfruit.in/about-5">Grievance redressal</a></li></ul></div>
+    <div><h4>Corporate office</h4><p>Plot No-198, 4th Floor, Sector-19, Amberhai, Dwarka, Delhi 110075</p></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 HENFRUIT PROTEINS PRIVATE LIMITED. All Rights Reserved.</span><span>Unsolicited redesign by Dhruv Paleja, not affiliated with Henfruit. Content and images from henfruit.in.</span></div>
+</footer>
 
 <script>
-const go=()=>{const c=document.getElementById('code').value.trim().toUpperCase()||'HF-2412-A';
-document.getElementById('when').innerHTML='Batch '+c.replace(/[<>&]/g,'')+'<br>In-house + third-party screening';
-const card=document.getElementById('card');card.classList.remove('on');void card.offsetWidth;card.classList.add('on');};
-document.getElementById('go').onclick=go;
-document.getElementById('code').onkeydown=e=>{if(e.key==='Enter')go()};
-go();
+const h=document.querySelector('header');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>10),{passive:true});
+const m=document.querySelector('.menu'),d=document.getElementById('drawer');
+m.addEventListener('click',()=>{const o=d.dataset.open!=='true';d.dataset.open=o;m.setAttribute('aria-expanded',o)});
+d.addEventListener('click',e=>{if(e.target.tagName==='A'){d.dataset.open=false;m.setAttribute('aria-expanded',false)}});
+document.getElementById('gptBtn').addEventListener('click',e=>{const c=document.getElementById('gpt');c.classList.toggle('open');e.target.textContent=c.classList.contains('open')?'Show less':'Read the full answer'});
+document.querySelectorAll('.tile button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement,v=t.querySelector('video');document.querySelectorAll('.tile video').forEach(x=>{if(x!==v){x.pause();x.controls=false;x.parentElement.classList.remove('playing')}});t.classList.add('playing');v.controls=true;v.play()}));
 </script>
 </body>
 </html>
